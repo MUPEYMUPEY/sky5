@@ -54,7 +54,7 @@ export const Route = createFileRoute("/_authenticated/skyachat/contacts")({
   component: ContactsPage,
 });
 
-type Form = Omit<Contact, "id" | "user_id" | "created_at" | "updated_at">;
+type Form = Omit<Contact, "id" | "user_id" | "organization_id" | "created_at" | "updated_at">;
 const empty: Form = {
   kind: "fournisseur",
   company: "",

@@ -242,7 +242,7 @@ export function parseSnapshot(v: unknown): ContactSnapshot {
   return { ...emptySnapshot(), ...((v as Partial<ContactSnapshot>) ?? {}) };
 }
 
-export const DEFAULT_SETTINGS: Omit<Settings, "user_id" | "created_at" | "updated_at"> = {
+export const DEFAULT_SETTINGS: Omit<Settings, "user_id" | "organization_id" | "created_at" | "updated_at"> = {
   company_name: "",
   address: "",
   zip: "",

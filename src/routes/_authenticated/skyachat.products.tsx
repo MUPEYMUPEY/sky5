@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_authenticated/skyachat/products")({
   component: ProductsPage,
 });
 
-type Form = Omit<Product, "id" | "user_id" | "created_at" | "updated_at">;
+type Form = Omit<Product, "id" | "user_id" | "organization_id" | "created_at" | "updated_at">;
 const empty: Form = {
   kind: "bien",
   reference: "",

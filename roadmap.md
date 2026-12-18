@@ -1,5 +1,16 @@
 # Organisations, employés et audit — passation
 
+## Bloc 1 — vérification actuelle du 18 décembre 2026
+
+- [x] Lire le SQL réel : les 12 tables prévues possèdent `organization_id`, des politiques d’organisation et RLS ; les 11 tables métier possèdent les triggers d’audit et anti-transfert.
+- [x] Identifier les compléments nécessaires : clés de réglages/compteurs encore par utilisateur ; trois RPC SkyVente SECURITY DEFINER accessibles à PUBLIC/anon sans vérification du demandeur ; `sf_transmissions.payload_preview` stocké en texte alors que l’application attend un objet.
+- [x] Corriger les trois erreurs de compilation des formulaires/defaults SkyAchat dues aux types actualisés : l’organisation n’est pas un champ éditable du formulaire.
+- [ ] Attente du propriétaire : appliquer `BLOC1_COMPLEMENT_SQL.sql`, puis confirmer ; aucun SQL exécuté par l’agent.
+- [ ] Après confirmation, vérifier le complément puis raccorder SkyVente, SkyAchat et SkyFacturation (organisation active, filtrage serveur, droits none/read/write, écritures et audit). Aucun raccordement métier annoncé dans cette étape.
+- [ ] Validation fonctionnelle par le propriétaire ; aucun parcours navigateur exécuté conformément à sa demande.
+
+Les paragraphes de reprise SkyTask ci-dessous sont historiques : le propriétaire a depuis déclaré SkyTask finalisé et validé. Ne pas refaire le pilote.
+
 ## Reprise SkyTask — vérification réelle du 18 décembre 2026
 
 - [x] Vérifier le SQL appliqué par le propriétaire : `organization_id` existe sur tâches, listes et notes ; `has_org_permission` existe ; RLS activée sur les trois tables.
