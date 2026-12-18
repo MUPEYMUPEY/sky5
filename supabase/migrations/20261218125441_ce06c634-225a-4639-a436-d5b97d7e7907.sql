@@ -1,0 +1,34 @@
+ALTER TABLE public.aura_assistant_logs
+  DROP COLUMN IF EXISTS request,
+  DROP COLUMN IF EXISTS target,
+  DROP COLUMN IF EXISTS value,
+  DROP COLUMN IF EXISTS reply,
+  DROP COLUMN IF EXISTS sources;
+ALTER TABLE public.aura_assistant_logs
+  ALTER COLUMN app DROP DEFAULT,
+  ALTER COLUMN query DROP DEFAULT,
+  ALTER COLUMN user_id DROP DEFAULT;
+
+ALTER TABLE public.lab_activity
+  DROP COLUMN IF EXISTS kind,
+  DROP COLUMN IF EXISTS app_key,
+  DROP COLUMN IF EXISTS seconds_saved;
+ALTER TABLE public.lab_activity
+  ALTER COLUMN action DROP DEFAULT,
+  ALTER COLUMN app DROP DEFAULT,
+  ALTER COLUMN entity_title DROP DEFAULT,
+  ALTER COLUMN user_id DROP DEFAULT,
+  ALTER COLUMN created_at DROP NOT NULL;
+
+ALTER TABLE public.st_teams
+  DROP COLUMN IF EXISTS department,
+  DROP COLUMN IF EXISTS mission;
+
+ALTER TABLE public.st_agents
+  DROP COLUMN IF EXISTS is_chief,
+  DROP COLUMN IF EXISTS status;
+
+ALTER TABLE public.skytask_tasks
+  DROP COLUMN IF EXISTS due_at,
+  DROP COLUMN IF EXISTS status,
+  DROP COLUMN IF EXISTS completed_at;

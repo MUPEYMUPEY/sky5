@@ -1,0 +1,59 @@
+@import '@xyflow/react/dist/style.css';
+.skyflow-theme {
+  --background: oklch(0.985 0.004 200); --foreground: oklch(0.25 0.025 220);
+  --primary: oklch(0.55 0.12 205); --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.015 200); --secondary-foreground: var(--foreground);
+  --muted: oklch(0.96 0.008 200); --muted-foreground: oklch(0.48 0.02 220);
+  --accent: oklch(0.92 0.04 200); --accent-foreground: var(--foreground);
+  --border: oklch(0.88 0.014 210); --input: var(--border); --ring: var(--primary);
+  --destructive: oklch(0.58 0.21 25); --destructive-foreground: oklch(1 0 0);
+  --sf-paper: oklch(1 0 0); --sf-success: oklch(0.54 0.15 150);
+  --sf-trigger: oklch(0.55 0.13 285); --sf-logic: oklch(0.66 0.15 75);
+  --sf-skytask: oklch(0.54 0.15 150); --sf-bizcontacts: oklch(0.6 0.18 350);
+  --sf-skylynk: oklch(0.56 0.12 205); --sf-http: oklch(0.48 0.06 235);
+  --sf-shadow: 0 6px 24px oklch(0.25 0.04 210 / 0.09);
+  --xy-background-color: var(--background); --xy-background-pattern-dots-color: var(--border);
+  --xy-edge-stroke: var(--muted-foreground); --xy-edge-stroke-selected: var(--primary);
+  --xy-controls-button-background-color: var(--sf-paper); --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border); --xy-minimap-background-color: var(--sf-paper);
+  --xy-minimap-mask-background-color: oklch(0.88 0.014 210 / 0.3);
+  font-family: 'Space Grotesk', Arial, sans-serif; letter-spacing: 0; color: var(--foreground);
+}
+.skyflow-theme.sf-shell { min-height: 100dvh; background: var(--background); }
+.skyflow-theme * { border-color: var(--border); }
+.skyflow-theme .sf-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--sf-paper); }
+.skyflow-theme .sf-brand { display: flex; gap: 8px; align-items: center; font-size: 20px; font-weight: 700; white-space: nowrap; }
+.skyflow-theme .sf-brand svg { color: var(--primary); }
+.skyflow-theme .sf-canvas { flex: 1; min-height: 320px; position: relative; }
+.skyflow-theme .sf-editor { height: 100dvh; display: flex; flex-direction: column; }
+.skyflow-theme .sf-add { position: absolute; left: 24px; top: 24px; z-index: 5; box-shadow: var(--sf-shadow); }
+.skyflow-theme .sf-node { width: 164px; min-height: 178px; text-align: center; --sf-module: var(--sf-trigger); }
+.skyflow-theme [data-app='logic'] { --sf-module: var(--sf-logic); }
+.skyflow-theme [data-app='skytask'] { --sf-module: var(--sf-skytask); }
+.skyflow-theme [data-app='bizcontacts'] { --sf-module: var(--sf-bizcontacts); }
+.skyflow-theme [data-app='skylynk'], .skyflow-theme [data-app='webhook'] { --sf-module: var(--sf-skylynk); }
+.skyflow-theme [data-app='http'] { --sf-module: var(--sf-http); }
+.skyflow-theme .sf-pebble { width: 104px; height: 104px; margin: 6px auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--sf-module); color: var(--primary-foreground); border: 5px solid var(--sf-paper); box-shadow: var(--sf-shadow); position: relative; }
+.skyflow-theme .sf-pebble > svg { width: 36px; height: 36px; }
+.skyflow-theme .sf-node.selected .sf-pebble { outline: 3px solid var(--ring); outline-offset: 4px; }
+.skyflow-theme .sf-node strong { display: block; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.skyflow-theme .sf-node small { display: block; font-size: 11px; color: var(--muted-foreground); margin-top: 3px; }
+.skyflow-theme .sf-node .react-flow__handle { top: 58px; width: 14px; height: 14px; background: var(--sf-paper); border: 3px solid var(--sf-module); }
+.skyflow-theme .sf-state { position: absolute; right: -3px; bottom: -3px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--sf-paper); color: var(--muted-foreground); border: 2px solid var(--border); }
+.skyflow-theme [data-status='succeeded'] .sf-state, .skyflow-theme .sf-success { color: var(--sf-success); }
+.skyflow-theme [data-status='failed'] .sf-state { color: var(--destructive); }
+.skyflow-theme .sf-palette { width: min(290px, 80vw); max-height: calc(100dvh - 180px); overflow: auto; border-right: 1px solid var(--border); padding: 20px 16px; background: var(--sf-paper); }
+.skyflow-theme .sf-palette h3 { font-size: 11px; text-transform: uppercase; color: var(--muted-foreground); margin: 20px 0 8px; }
+.skyflow-theme .sf-module-choice { width: 100%; height: auto; justify-content: flex-start; text-align: left; padding: 10px; white-space: normal; }
+.skyflow-theme .sf-module-choice svg { color: var(--sf-module); }
+.skyflow-theme .sf-module-choice small { display: block; font-size: 11px; color: var(--muted-foreground); }
+.skyflow-theme .sf-dashboard { max-width: 1200px; margin: 0 auto; padding: 36px 24px 100px; }
+.skyflow-theme .sf-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 20px; }
+.skyflow-theme .sf-card { border: 1px solid var(--border); border-radius: 8px; padding: 22px; background: var(--sf-paper); }
+.skyflow-theme .sf-card h2 { overflow-wrap: anywhere; }
+.skyflow-theme .sf-json { font: 12px/1.6 monospace; background: var(--muted); padding: 12px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+.skyflow-theme .sf-run { border-bottom: 1px solid var(--border); padding: 16px 0; }
+@media (max-width: 640px) { .skyflow-theme .sf-toolbar { padding: 12px; gap: 8px; } .skyflow-theme .sf-brand { font-size: 16px; } .skyflow-theme .sf-palette { position: absolute; top: 0; left: 0; z-index: 10; box-shadow: var(--sf-shadow); } .skyflow-theme .react-flow__minimap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .skyflow-theme *, .skyflow-theme *::before, .skyflow-theme *::after { animation: none !important; transition: none !important; } }
+
+.skyflow-theme.sf-config-dialog { width: calc(100% - 24px); max-width: 800px; }

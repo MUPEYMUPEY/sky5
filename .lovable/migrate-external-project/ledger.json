@@ -1,0 +1,90 @@
+{
+  "source": "https://github.com/MUPEYMUPEY/sky4",
+  "strategy": "Import exact du dépôt, sans refonte, avec le Supabase externe de l'utilisateur et Lovable AI conservés.",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub repository",
+      "outcome": "Source importé sans métadonnées Git, secrets locaux ni sorties de build; les 1660 fichiers comparés sont identiques au dépôt.",
+      "status": "imported",
+      "next_action": "Aucune action de code requise pour l'import."
+    },
+    {
+      "capability": "schema",
+      "source": "supabase/migrations and supabase/manual",
+      "outcome": "Scripts SQL importés sans modification et sans application automatique.",
+      "status": "preserved_pending_connection",
+      "next_action": "L'utilisateur connecte son propre Supabase après l'import."
+    },
+    {
+      "capability": "records",
+      "source": "No record export in repository; existing external Supabase remains the source of truth",
+      "outcome": "Aucune donnée copiée vers Lovable Cloud.",
+      "status": "preserved_external_pending_connection",
+      "next_action": "Connecter le Supabase existant dans les connecteurs du projet."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Supabase Auth integration in source",
+      "outcome": "Authentification Supabase existante conservée.",
+      "status": "preserved_external_pending_connection",
+      "next_action": "Connecter le Supabase existant dans les connecteurs du projet."
+    },
+    {
+      "capability": "authorization",
+      "source": "Application middleware, permissions and SQL policies",
+      "outcome": "Code d'autorisation et politiques SQL importés sans réécriture.",
+      "status": "imported",
+      "next_action": "Aucune action de refonte."
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Supabase storage call sites and CDN asset pointers",
+      "outcome": "Code de stockage et pointeurs d'assets conservés; aucun export de fichiers fourni.",
+      "status": "preserved_external_pending_connection",
+      "next_action": "Connecter le Supabase existant pour utiliser le stockage configuré."
+    },
+    {
+      "capability": "ai",
+      "source": "@lovable.dev/ai-gateway and LOVABLE_API_KEY",
+      "outcome": "Intégration Lovable AI conservée; clé gérée déjà configurée et enregistrée.",
+      "status": "ready",
+      "next_action": "Aucune action requise pour la clé Lovable AI."
+    },
+    {
+      "capability": "external_providers",
+      "source": "Google, Odoo, Mailgun, LinkedIn, Browserless and Firecrawl call sites",
+      "outcome": "Intégrations importées sans modification.",
+      "status": "preserved_pending_user_credentials",
+      "next_action": "Configurer les identifiants des services externes au moment de leur utilisation."
+    },
+    {
+      "capability": "public_endpoints_callbacks_webhooks_schedules",
+      "source": "TanStack server routes and scheduled-job call sites",
+      "outcome": "Endpoints, callbacks, webhooks et traitements planifiés importés sans changement de comportement.",
+      "status": "imported",
+      "next_action": "Aucune action d'import supplémentaire."
+    },
+    {
+      "capability": "secrets",
+      "source": "Environment variable references",
+      "outcome": "Aucun fichier secret local copié; clé Lovable AI gérée disponible.",
+      "status": "lovable_ai_ready_supabase_pending",
+      "next_action": "Connecter Supabase et configurer les autres secrets existants via les mécanismes sécurisés du projet."
+    },
+    {
+      "capability": "cutover",
+      "source": "User instruction",
+      "outcome": "Dépendances existantes installées; diagnostics de compilation et serveur de prévisualisation favorables.",
+      "status": "ready_pending_supabase_connection",
+      "next_action": "L'utilisateur peut connecter son Supabase dans les connecteurs du projet."
+    },
+    {
+      "capability": "verification",
+      "source": "User instruction",
+      "outcome": "Aucun test fonctionnel de l'application effectué, comme demandé; comparaison des fichiers et diagnostics de démarrage uniquement.",
+      "status": "deferred_to_user",
+      "next_action": "L'utilisateur testera lui-même l'application."
+    }
+  ]
+}

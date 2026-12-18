@@ -1,0 +1,97 @@
+/* MAILLY TICKET — every rule scoped under .maillyticket-theme. */
+@theme inline {  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-amber: var(--brand-amber);
+  --shadow-mlt-card: 0 14px 34px -24px oklch(0.45 0.08 265 / 0.35);
+  --shadow-mlt-float: 0 20px 50px -22px oklch(0.45 0.12 270 / 0.35);
+  --shadow-mlt-brand: 0 10px 24px -12px oklch(0.58 0.19 273 / 0.65);
+}
+
+.maillyticket-theme {
+  --radius: 0.875rem;
+  --background: oklch(0.982 0.008 265);
+  --foreground: oklch(0.25 0.035 272);
+  --card: oklch(0.998 0.002 265);
+  --card-foreground: oklch(0.25 0.035 272);
+  --popover: oklch(0.998 0.002 265);
+  --popover-foreground: oklch(0.25 0.035 272);
+  --primary: oklch(0.56 0.19 273);
+  --primary-foreground: oklch(0.99 0.003 265);
+  --secondary: oklch(0.955 0.015 265);
+  --secondary-foreground: oklch(0.34 0.055 270);
+  --muted: oklch(0.955 0.012 265);
+  --muted-foreground: oklch(0.57 0.035 267);
+  --accent: oklch(0.94 0.025 262);
+  --accent-foreground: oklch(0.36 0.075 272);
+  --destructive: oklch(0.62 0.21 24);
+  --destructive-foreground: oklch(0.99 0.003 265);
+  --border: oklch(0.91 0.015 265);
+  --input: oklch(0.9 0.017 265);
+  --ring: oklch(0.66 0.14 260);
+  --brand-cyan: oklch(0.77 0.14 211);
+  --brand-blue: oklch(0.6 0.19 255);
+  --brand-violet: oklch(0.62 0.22 295);
+  --brand-mint: oklch(0.79 0.17 157);
+  --brand-pink: oklch(0.74 0.16 340);
+  --brand-amber: oklch(0.82 0.15 78);
+  --sidebar: oklch(0.967 0.015 263);
+  --sidebar-foreground: oklch(0.43 0.04 270);
+  --sidebar-primary: oklch(0.56 0.19 273);
+  --sidebar-primary-foreground: oklch(0.99 0.003 265);
+  --sidebar-accent: oklch(0.925 0.027 270);
+  --sidebar-accent-foreground: oklch(0.3 0.06 272);
+  --gradient-brand: linear-gradient(112deg, var(--brand-cyan) 0%, var(--brand-blue) 48%, var(--brand-violet) 100%);
+  --gradient-logo: linear-gradient(140deg, oklch(0.76 0.15 211), oklch(0.61 0.2 268) 48%, oklch(0.64 0.22 301));
+  --gradient-promo: linear-gradient(145deg, oklch(0.82 0.12 276), oklch(0.73 0.13 224) 46%, oklch(0.83 0.12 307));
+  font-family: "Nunito Sans", "Segoe UI", sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.maillyticket-theme * { border-color: var(--border); }
+.maillyticket-theme ::selection { color: var(--foreground); background: color-mix(in oklab, var(--brand-cyan) 38%, transparent); }
+
+@utility bg-mlt-gradient-brand { background-image: var(--gradient-brand); }
+@utility bg-mlt-gradient-logo { background-image: var(--gradient-logo); }
+@utility bg-mlt-gradient-promo { background-image: var(--gradient-promo); }
+@utility mlt-glass-card {
+  background: color-mix(in oklab, var(--card) 92%, transparent);
+  border: 1px solid color-mix(in oklab, var(--card) 82%, var(--border));
+  box-shadow: var(--shadow-mlt-card);
+  backdrop-filter: blur(16px);
+}
+@utility mlt-pipeline-icon {
+  color: var(--pipeline-color, var(--brand-blue));
+  background: var(--pipeline-soft, var(--accent));
+}
+@utility mlt-pipeline-active {
+  border-color: color-mix(in oklab, var(--pipeline-color, var(--brand-blue)) 58%, var(--border));
+  box-shadow: 0 10px 24px -18px var(--pipeline-color, var(--brand-blue));
+}
+@utility mlt-status-pill {
+  display: inline-flex; align-items: center; border-radius: 999px; padding: 0.2rem 0.55rem;
+  font-size: 0.68rem; line-height: 1rem; font-weight: 700; white-space: nowrap;
+  color: var(--status-color); background: var(--status-soft);
+}
+
+@layer components {
+  .maillyticket-theme [data-accent="cyan"] { --pipeline-color: var(--brand-cyan); --pipeline-soft: oklch(0.94 0.05 213); }
+  .maillyticket-theme [data-accent="blue"] { --pipeline-color: var(--brand-blue); --pipeline-soft: oklch(0.93 0.045 255); }
+  .maillyticket-theme [data-accent="violet"] { --pipeline-color: var(--brand-violet); --pipeline-soft: oklch(0.94 0.045 294); }
+  .maillyticket-theme [data-accent="mint"] { --pipeline-color: var(--brand-mint); --pipeline-soft: oklch(0.94 0.05 157); }
+  .maillyticket-theme [data-accent="amber"] { --pipeline-color: var(--brand-amber); --pipeline-soft: oklch(0.96 0.045 82); }
+  .maillyticket-theme [data-accent="pink"] { --pipeline-color: var(--brand-pink); --pipeline-soft: oklch(0.95 0.04 340); }
+
+  .maillyticket-theme [data-status="new"] { --status-color: oklch(0.57 0.17 283); --status-soft: oklch(0.94 0.035 283); }
+  .maillyticket-theme [data-status="in_progress"] { --status-color: oklch(0.56 0.18 255); --status-soft: oklch(0.94 0.04 255); }
+  .maillyticket-theme [data-status="waiting_client"] { --status-color: oklch(0.66 0.14 66); --status-soft: oklch(0.96 0.045 82); }
+  .maillyticket-theme [data-status="resolving"] { --status-color: oklch(0.65 0.18 340); --status-soft: oklch(0.95 0.035 340); }
+  .maillyticket-theme [data-status="resolved"] { --status-color: oklch(0.57 0.15 155); --status-soft: oklch(0.94 0.045 155); }
+
+  .maillyticket-theme .mlt-status-column {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--status-soft) 76%, transparent), transparent 90%);
+    border-top: 2px solid color-mix(in oklab, var(--status-color) 24%, transparent);
+  }
+}

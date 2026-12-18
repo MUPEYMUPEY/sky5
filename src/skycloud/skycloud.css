@@ -1,0 +1,54 @@
+/* SkyCloud — local tokens; legacy SKY utilities remain in the shared suite stylesheet. */
+
+.skycloud-theme {
+  --radius: 1rem;
+  --background: #fcf6f3;
+  --foreground: #001952;
+  --surface: rgb(255 255 255 / 0.62);
+  --surface-2: rgb(255 255 255 / 0.78);
+  --card: rgb(255 255 255 / 0.92);
+  --card-foreground: #001952;
+  --popover: #ffffff;
+  --popover-foreground: #001952;
+  --primary: #043775;
+  --primary-foreground: #fcf6f3;
+  --secondary: #eef3f8;
+  --secondary-foreground: #001952;
+  --muted: #ece6e3;
+  --muted-foreground: #4f6380;
+  --accent: color-mix(in oklab, #12769e 12%, white);
+  --accent-foreground: #001952;
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: #ffffff;
+  --border: color-mix(in oklab, #12769e 16%, transparent);
+  --input: color-mix(in oklab, #12769e 24%, transparent);
+  --ring: #12769e;
+  --success: oklch(0.6 0.14 160);
+  --violet: #043775;
+  --sky: #12769e;
+  --emerald: oklch(0.62 0.12 195);
+  --amber: oklch(0.72 0.14 65);
+  --pink: oklch(0.66 0.14 10);
+
+  --gradient-brand: linear-gradient(135deg, #001952, #043775 45%, #12769e);
+  --gradient-holo: linear-gradient(
+    120deg,
+    rgb(18 118 158 / 0.18),
+    rgb(160 200 255 / 0.14) 35%,
+    rgb(255 220 240 / 0.14) 65%,
+    rgb(4 55 117 / 0.12)
+  );
+  --glow-primary: 0 8px 24px -8px color-mix(in oklab, #12769e 60%, transparent);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 18px 40px -24px rgb(0 25 82 / 0.28);
+  --bg-app:
+    radial-gradient(ellipse 55% 45% at 10% 0%, rgb(18 118 158 / 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgb(4 55 117 / 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 70% 100%, rgb(18 118 158 / 0.1), transparent 70%), #fcf6f3;
+}
+
+.skycloud-theme {
+  background: var(--bg-app);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
