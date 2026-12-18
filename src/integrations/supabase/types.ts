@@ -12893,6 +12893,7 @@ export type Database = {
           id: string
           kind: Database["public"]["Enums"]["sa_contact_kind"] | null
           notes: string | null
+          organization_id: string | null
           payment_terms: string | null
           phone: string | null
           siret: string | null
@@ -12913,6 +12914,7 @@ export type Database = {
           id?: string
           kind?: Database["public"]["Enums"]["sa_contact_kind"] | null
           notes?: string | null
+          organization_id?: string | null
           payment_terms?: string | null
           phone?: string | null
           siret?: string | null
@@ -12932,6 +12934,7 @@ export type Database = {
           id?: string
           kind?: Database["public"]["Enums"]["sa_contact_kind"] | null
           notes?: string | null
+          organization_id?: string | null
           payment_terms?: string | null
           phone?: string | null
           siret?: string | null
@@ -12940,7 +12943,15 @@ export type Database = {
           vat_number?: string | null
           zip?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sa_contacts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sa_documents: {
         Row: {
@@ -12966,6 +12977,7 @@ export type Database = {
           matching_status: string | null
           notes: string | null
           number: string
+          organization_id: string | null
           payment_terms: string | null
           reception_ok: boolean | null
           reception_remarks: string | null
@@ -13009,6 +13021,7 @@ export type Database = {
           matching_status?: string | null
           notes?: string | null
           number: string
+          organization_id?: string | null
           payment_terms?: string | null
           reception_ok?: boolean | null
           reception_remarks?: string | null
@@ -13051,6 +13064,7 @@ export type Database = {
           matching_status?: string | null
           notes?: string | null
           number?: string
+          organization_id?: string | null
           payment_terms?: string | null
           reception_ok?: boolean | null
           reception_remarks?: string | null
@@ -13079,6 +13093,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "sa_documents_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sa_documents_root_id_fkey"
             columns: ["root_id"]
             isOneToOne: false
@@ -13100,6 +13121,7 @@ export type Database = {
           created_at: string | null
           document_id: string
           id: string
+          organization_id: string | null
           payment_date: string | null
           payment_method: string | null
           reference: string | null
@@ -13111,6 +13133,7 @@ export type Database = {
           created_at?: string | null
           document_id: string
           id?: string
+          organization_id?: string | null
           payment_date?: string | null
           payment_method?: string | null
           reference?: string | null
@@ -13121,6 +13144,7 @@ export type Database = {
           created_at?: string | null
           document_id?: string
           id?: string
+          organization_id?: string | null
           payment_date?: string | null
           payment_method?: string | null
           reference?: string | null
@@ -13134,6 +13158,13 @@ export type Database = {
             referencedRelation: "sa_documents"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "sa_payments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
         ]
       }
       sa_products: {
@@ -13143,6 +13174,7 @@ export type Database = {
           id: string
           kind: Database["public"]["Enums"]["sa_product_kind"] | null
           name: string
+          organization_id: string | null
           reference: string | null
           unit: string | null
           unit_price: number | null
@@ -13157,6 +13189,7 @@ export type Database = {
           id?: string
           kind?: Database["public"]["Enums"]["sa_product_kind"] | null
           name: string
+          organization_id?: string | null
           reference?: string | null
           unit?: string | null
           unit_price?: number | null
@@ -13170,6 +13203,7 @@ export type Database = {
           id?: string
           kind?: Database["public"]["Enums"]["sa_product_kind"] | null
           name?: string
+          organization_id?: string | null
           reference?: string | null
           unit?: string | null
           unit_price?: number | null
@@ -13177,7 +13211,15 @@ export type Database = {
           user_id?: string | null
           vat_rate?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sa_products_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sa_settings: {
         Row: {
@@ -13204,6 +13246,7 @@ export type Database = {
           logo_data_url: string | null
           order_footer: string | null
           order_prefix: string | null
+          organization_id: string | null
           phone: string | null
           primary_color: string | null
           quote_footer: string | null
@@ -13243,6 +13286,7 @@ export type Database = {
           logo_data_url?: string | null
           order_footer?: string | null
           order_prefix?: string | null
+          organization_id?: string | null
           phone?: string | null
           primary_color?: string | null
           quote_footer?: string | null
@@ -13281,6 +13325,7 @@ export type Database = {
           logo_data_url?: string | null
           order_footer?: string | null
           order_prefix?: string | null
+          organization_id?: string | null
           phone?: string | null
           primary_color?: string | null
           quote_footer?: string | null
@@ -13295,7 +13340,15 @@ export type Database = {
           website?: string | null
           zip?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sa_settings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sendy_email_threads: {
         Row: {
@@ -13752,6 +13805,7 @@ export type Database = {
           id: string
           odoo_move_id: string | null
           odoo_name: string | null
+          organization_id: string | null
           payload: NonNullable<Json>
           payload_preview: string | null
           peppol_message_id: string | null
@@ -13776,6 +13830,7 @@ export type Database = {
           id?: string
           odoo_move_id?: string | null
           odoo_name?: string | null
+          organization_id?: string | null
           payload?: NonNullable<Json>
           payload_preview?: string | null
           peppol_message_id?: string | null
@@ -13799,6 +13854,7 @@ export type Database = {
           id?: string
           odoo_move_id?: string | null
           odoo_name?: string | null
+          organization_id?: string | null
           payload?: NonNullable<Json>
           payload_preview?: string | null
           peppol_message_id?: string | null
@@ -13814,6 +13870,13 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "sf_transmissions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sf_transmissions_scenario_id_fkey"
             columns: ["scenario_id"]
@@ -17009,6 +17072,7 @@ export type Database = {
           kind: string | null
           last_name: string | null
           notes: string | null
+          organization_id: string | null
           phone: string | null
           siret: string | null
           tags: string | null
@@ -17029,6 +17093,7 @@ export type Database = {
           kind?: string | null
           last_name?: string | null
           notes?: string | null
+          organization_id?: string | null
           phone?: string | null
           siret?: string | null
           tags?: string | null
@@ -17048,6 +17113,7 @@ export type Database = {
           kind?: string | null
           last_name?: string | null
           notes?: string | null
+          organization_id?: string | null
           phone?: string | null
           siret?: string | null
           tags?: string | null
@@ -17055,10 +17121,19 @@ export type Database = {
           vat_number?: string | null
           zip?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sv_contacts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sv_doc_counters: {
         Row: {
+          organization_id: string | null
           type: string
           user_id: string
           value: number | null
@@ -17066,18 +17141,28 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          organization_id?: string | null
           type: string
           user_id: string
           value?: number | null
           year: number
         }
         Update: {
+          organization_id?: string | null
           type?: string
           user_id?: string
           value?: number | null
           year?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sv_doc_counters_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sv_documents: {
         Row: {
@@ -17097,6 +17182,7 @@ export type Database = {
           items: Json | null
           notes: string | null
           number: string | null
+          organization_id: string | null
           parent_id: string | null
           provider_signature: Json | null
           root_id: string | null
@@ -17132,6 +17218,7 @@ export type Database = {
           items?: Json | null
           notes?: string | null
           number?: string | null
+          organization_id?: string | null
           parent_id?: string | null
           provider_signature?: Json | null
           root_id?: string | null
@@ -17166,6 +17253,7 @@ export type Database = {
           items?: Json | null
           notes?: string | null
           number?: string | null
+          organization_id?: string | null
           parent_id?: string | null
           provider_signature?: Json | null
           root_id?: string | null
@@ -17199,6 +17287,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "sv_documents_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sv_documents_parent_id_fkey"
             columns: ["parent_id"]
             isOneToOne: false
@@ -17220,6 +17315,7 @@ export type Database = {
           created_at: string | null
           document_id: string
           id: string
+          organization_id: string | null
           payment_date: string | null
           payment_method: string | null
           reference: string | null
@@ -17231,6 +17327,7 @@ export type Database = {
           created_at?: string | null
           document_id: string
           id?: string
+          organization_id?: string | null
           payment_date?: string | null
           payment_method?: string | null
           reference?: string | null
@@ -17241,6 +17338,7 @@ export type Database = {
           created_at?: string | null
           document_id?: string
           id?: string
+          organization_id?: string | null
           payment_date?: string | null
           payment_method?: string | null
           reference?: string | null
@@ -17254,6 +17352,13 @@ export type Database = {
             referencedRelation: "sv_documents"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "sv_payments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
         ]
       }
       sv_services: {
@@ -17264,6 +17369,7 @@ export type Database = {
           duration: string | null
           id: string
           name: string
+          organization_id: string | null
           unit: string | null
           unit_price: number | null
           user_id: string | null
@@ -17277,6 +17383,7 @@ export type Database = {
           duration?: string | null
           id?: string
           name: string
+          organization_id?: string | null
           unit?: string | null
           unit_price?: number | null
           user_id?: string | null
@@ -17289,31 +17396,51 @@ export type Database = {
           duration?: string | null
           id?: string
           name?: string
+          organization_id?: string | null
           unit?: string | null
           unit_price?: number | null
           user_id?: string | null
           vat_rate?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sv_services_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sv_settings: {
         Row: {
           data: Json | null
+          organization_id: string | null
           updated_at: string | null
           user_id: string
         }
         ComputedFields: never
         Insert: {
           data?: Json | null
+          organization_id?: string | null
           updated_at?: string | null
           user_id: string
         }
         Update: {
           data?: Json | null
+          organization_id?: string | null
           updated_at?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sv_settings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sygn_audit_events: {
         Row: {
@@ -19615,7 +19742,19 @@ export type Database = {
       }
       skt_is_channel_public: { Args: { _channel_id: string }; Returns: boolean }
       skt_open_direct_channel: { Args: { other_user: string }; Returns: string }
+      skyachat_audit_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      skyfacturation_audit_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       skytask_audit_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      skyvente_audit_ready: {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
