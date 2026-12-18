@@ -19615,6 +19615,10 @@ export type Database = {
       }
       skt_is_channel_public: { Args: { _channel_id: string }; Returns: boolean }
       skt_open_direct_channel: { Args: { other_user: string }; Returns: string }
+      skytask_audit_ready: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       sl_track_link_visit: {
         Args: {
           p_code: string
